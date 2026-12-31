@@ -1,4 +1,10 @@
 const fs=require('fs');
+const path=require('path');
+const logDir=path.join(__dirname,'../log');
+if(!fs.existsSync(logDir)){
+    fs.mkdirSync(logDir,{recursive:true});
+}
+
 
 const logger=async(req,res,next)=>{
     const logDate=`Request received at:${new Date().toISOString()}\n Request method:${req.method}\nRequest body:${JSON.stringify(req.body)}
