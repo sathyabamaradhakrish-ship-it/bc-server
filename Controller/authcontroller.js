@@ -52,12 +52,7 @@ const authcontroller={
     },
     me:async(req,res)=>{
         try{
-            const token=req.cookies.token;
-        if(!token){
-            return res.status(401).json({message:"user not logging in"});
-        }
-        const decoded=jwt.verify(token,JWT_SECRET);
-        const userId=decoded.userId;
+        const userId=req.userId;
         const user=await User.findById(userId).select('-password -__v');
         if(!user){
             return res.status(404).json({message:'user not founded'});

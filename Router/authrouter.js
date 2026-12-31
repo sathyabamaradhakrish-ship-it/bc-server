@@ -1,9 +1,12 @@
 const express=require("express");
 const { registeruser, loginUser, me, logoutuser } = require("../Controller/authcontroller");
+const { isAuthentication } = require("../Middleware/auth");
 const authrouter=express.Router();
+// public
 authrouter.post('/register',registeruser);
 authrouter.post('/login',loginUser);
-authrouter.get('/me',me);
-authrouter.post('/logoutuser',logoutuser);
+// protected
+authrouter.get('/me',isAuthentication,me);
+authrouter.post('/logoutuser',isAuthentication,logoutuser);
 
 module.exports=authrouter;
